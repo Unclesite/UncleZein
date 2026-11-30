@@ -257,8 +257,10 @@ import { ARTICLE_TRAUMA_PEREMPUAN } from './articles/articleTraumaPerempuan.ts';
 import { ARTICLE_MEMUTUS_TITIK_TEMU } from './articles/articleMemutusTitikTemu.ts';
 import { ARTICLE_CEKCOK_MAUT } from './articles/articleCekcokMaut.ts';
 import { ARTICLE_AGNOTISME_AKHLAK } from './articles/articleAgnotismeAkhlak.ts';
+import { ARTICLE_MITOS_BAHASA_SURGA } from './articles/articleMitosBahasaSurga.ts';
 
 export const ARTICLES_DATA: Article[] = [
+  ARTICLE_MITOS_BAHASA_SURGA,
   ARTICLE_AGNOTISME_AKHLAK,
   ARTICLE_CEKCOK_MAUT,
   ARTICLE_MEMUTUS_TITIK_TEMU,

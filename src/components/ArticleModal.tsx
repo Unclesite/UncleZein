@@ -547,7 +547,30 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
 
           {/* Article Prose Content (Editorial Flow with optimal measure & spacing) */}
           <div className={`max-w-3xl mx-auto space-y-7 border-t border-white/10 pt-10 font-sans ${themeStyles.prose} ${getFontSizeStyles()}`}>
-            {article.content.split('\n\n').map((paragraph, index) => {
+            {article.content
+              .split('\n\n')
+              .flatMap((block) => {
+                const trimmed = block.trim();
+                if (!trimmed) return [];
+                const isSpecialMultiline =
+                  trimmed.startsWith('```') ||
+                  (trimmed.startsWith('|') && trimmed.includes('\n|')) ||
+                  trimmed.startsWith('> ') ||
+                  trimmed.toLowerCase().includes('### daftar isi') ||
+                  trimmed.toLowerCase().startsWith('daftar isi') ||
+                  trimmed.includes('\\text{') ||
+                  trimmed.includes('\\overline{') ||
+                  trimmed.includes('--->') ||
+                  trimmed.includes('---->') ||
+                  trimmed.includes('┌') ||
+                  trimmed.includes('│') ||
+                  trimmed.includes('└');
+                if (isSpecialMultiline || !trimmed.includes('\n')) {
+                  return [block];
+                }
+                return block.split('\n').map((l) => l.trim()).filter(Boolean);
+              })
+              .map((paragraph, index) => {
               // Table of Contents block detection
               if (
                 paragraph.toLowerCase().includes('### daftar isi') ||
@@ -621,12 +644,17 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               }
 
               // ASCII Timeline / Flowchart Diagrams
-              if (paragraph.includes('--->') || paragraph.includes('----->') || paragraph.includes('---->')) {
+              if (
+                paragraph.includes('--->') ||
+                paragraph.includes('----->') ||
+                paragraph.includes('---->') ||
+                (paragraph.includes('┌') && paragraph.includes('└'))
+              ) {
                 return (
                   <div key={index} className="my-8 rounded-2xl bg-black/75 border border-blue-500/30 p-5 sm:p-7 overflow-x-auto shadow-2xl">
                     <div className="flex items-center gap-2 text-[10px] font-mono-code text-blue-400 font-bold uppercase tracking-widest mb-3">
                       <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                      <span>DIAGRAM ALUR LINIMASA SEJARAH</span>
+                      <span>DIAGRAM ALUR & STRUKTUR</span>
                     </div>
                     <pre className="text-xs sm:text-sm font-mono-code text-cyan-200 leading-relaxed whitespace-pre font-semibold">
                       {paragraph.trim()}
@@ -636,27 +664,28 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               }
 
               // Horizontal Divider
-              if (paragraph.startsWith('---')) {
+              if (paragraph.startsWith('---') || paragraph.trim() === '________________') {
                 return <hr key={index} className="border-white/10 my-10" />;
               }
 
-              // Unordered Lists
-              if (paragraph.startsWith('- ')) {
+              // Unordered Lists (- or * or ·)
+              if (paragraph.startsWith('- ') || paragraph.startsWith('* ') || paragraph.startsWith('· ')) {
                 const listItems = paragraph.split('\n').filter(Boolean);
                 return (
                   <ul key={index} className="space-y-3 pl-5 list-disc marker:text-blue-400 my-4">
                     {listItems.map((li, liIdx) => (
                       <li key={liIdx} className="leading-relaxed">
-                        {li.replace('- ', '')}
+                        {li.replace(/^(-|\*|·)\s+/, '')}
                       </li>
                     ))}
                   </ul>
                 );
               }
 
-              // Section Headings: Arabic numbers (1., 1.1), Roman numerals (I., II., IX.), or All-Caps sections (CATATAN PEMBACAAN)
+              // Section Headings: Arabic numbers (1., 1.1), Roman numerals (I., II., IX.), Epilog/Kesimpulan, or All-Caps sections
               if (
-                (/^(\d+(\.\d+)*|[IVXLCDM]+)\.\s+[A-Z\u0600-\u06FF]/.test(paragraph.trim()) ||
+                ((/^(\d+(\.\d+)*|[IVXLCDM]+)\.\s+[A-Z\u0600-\u06FF]/.test(paragraph.trim()) && paragraph.trim().length <= 130) ||
+                  /^(Epilog|Kesimpulan|Penutup)(:|\s|$)/i.test(paragraph.trim()) && paragraph.trim().length <= 120 ||
                   (/^[A-Z0-9\s—–:]{4,55}$/.test(paragraph.trim()) && !paragraph.startsWith('http') && !paragraph.includes('http') && !paragraph.includes('·'))) &&
                 !paragraph.includes('\n')
               ) {
