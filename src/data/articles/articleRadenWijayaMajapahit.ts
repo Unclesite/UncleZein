@@ -2,10 +2,12 @@ import type { Article } from '../siteData.ts';
 
 export const ARTICLE_RADEN_WIJAYA_MAJAPAHIT: Article = {
   id: "art-rantai-pengkhianatan-berantai-raden-wijaya-majapahit",
-  title: "Membantai Kingmaker: Seni Dyah Wijaya Membuang Tangga—Dari Jayakatwang, Mongol, Anabrang, Lawe, hingga Sora",
-  slug: "membantai-kingmaker-seni-dyah-wijaya-membuang-tangga-dari-jayakatwang-mongol-anabrang-lawe-hingga-sora",
+  title: "Membantai Para Kingmaker: Strategi Dyah Wijaya Membuang Tangga dari Jayakatwang, Mongol, hingga Sora",
+  slug: "membantai-para-kingmaker-strategi-dyah-wijaya-membuang-tangga-dari-jayakatwang-mongol-hingga-sora",
   aliases: [
     "membantai-kingmaker",
+    "strategi-dyah-wijaya-membuang-tangga",
+    "membantai-kingmaker-seni-dyah-wijaya-membuang-tangga-dari-jayakatwang-mongol-anabrang-lawe-hingga-sora",
     "seni-dyah-wijaya-membuang-tangga",
     "membantai-kingmaker-seni-raden-wijaya-membuang-tangga-dari-jayakatwang-mongol-anabrang-lawe-hingga-sora",
     "seni-raden-wijaya-membuang-tangga",
@@ -22,18 +24,22 @@ export const ARTICLE_RADEN_WIJAYA_MAJAPAHIT: Article = {
   featured: true,
   summary: "Pembacaan kritis terhadap historiografi awal berdirinya Majapahit: dari jatuhnya Kertanegara, sandiwara di hadapan Jayakatwang, manuver atas pasukan Mongol, pembersihan para kingmaker (Arya Wiraraja, Ranggalawe, Kebo Anabrang, Lembu Sora, Nambi), hingga lubang logika pada sosok Mahapati.",
   tags: ["Sejarah", "Majapahit", "Raden Wijaya", "Pararaton", "Politik Kekuasaan", "Nusantara", "Kritik Teks"],
-  content: `Membantai Kingmaker: Seni Dyah Wijaya Membuang Tangga—Dari Jayakatwang, Mongol, Anabrang, Lawe, hingga Sora
+  content: `Membantai Para Kingmaker: Strategi Dyah Wijaya Membuang Tangga dari Jayakatwang, Mongol, hingga Sora
 Sejarah hampir selalu ditulis oleh pemenang, dan di Nusantara, sejarah ditulis oleh para pujangga keraton yang dibayar untuk menyucikan nama raja. Selama berabad-abad, kita dicekoki dongeng bahwa kekacauan berdarah di awal berdirinya Majapahit—gugurnya Ranggalawe, tewasnya Kebo Anabrang, pembantaian Lembu Sora, hingga penumpasan Nambi—adalah ulah satu orang licik bernama Mahapati atau Dyah Halayudha.
 Narasi dari kitab Pararaton dan berbagai kidung itu terdengar rapi, melodramatis, dan sangat nyaman bagi pewaris takhta: Raden Wijaya sang pendiri kerajaan diposisikan sebagai raja agung yang polos, sementara putranya, Jayanegara, digambarkan sebagai penguasa muda yang mudah terhasut.
 Namun, jika kita membuang jauh-jauh dongeng moralitas dan membaca awal Majapahit dengan logika telanjang tentang kekuasaan, cerita itu runtuh seketika. Fakta pahitnya jauh lebih brutal: Raden Wijaya tidak pernah menjadi korban adu domba. Dialah sutradara utama dari rangkaian pengkhianatan berantai yang mengantarkannya ke singgasana. Di panggung politik kekuasaan, kesetiaan seorang abdi hanyalah dongeng pengantar tidur; yang nyata hanyalah ancaman, manipulasi, dan peluang untuk merebut takhta.
 ________________
 
 
-1. Kejatuhan Kertanegara: Mengapa Wijaya "Terlambat" dan Selamat?
+1. Kejatuhan Kertanegara: Mengapa Wijaya "Terlambat" dan Sempat Mengevakuasi Istri Utama?
 Rantai pengkhianatan ini sesungguhnya dimulai bahkan sebelum Majapahit berdiri, yakni saat runtuhnya Kerajaan Singasari pada tahun 1292 M. Dalam narasi resmi, kematian Raja Kertanegara akibat serbuan mendadak Jayakatwang dari Gelang-gelang (Kediri) digambarkan sebagai kelengahan sang raja yang mengirim sebagian besar pasukannya ke Sumatra dalam Ekspedisi Pamalayu.
 Namun, mari kita lihat posisi Raden Wijaya saat itu: ia adalah menantu kesayangan sekaligus panglima pertahanan utama di garis depan. Ketika Jayakatwang melancarkan taktik serangan dua arah—pasukan pancingan dari utara dan pasukan pemukul utama dari selatan—Wijaya membawa pasukannya mengejar barisan pancingan di utara hingga terlalu jauh dari ibu kota. Akibatnya fatal: istana Singasari kosong melompong, dan Kertanegara tewas dibantai di dalam keraton.
-Anehnya, ketika mengetahui istana hancur dan mertuanya terbunuh, Wijaya tidak memilih bertempur hingga titik darah penghabisan untuk merebut kembali ibu kota. Ia justru mundur teratur dan menyelamatkan diri menyeberang ke Madura (Sumenep) untuk menemui Arya Wiraraja—seorang pejabat yang ironisnya justru dibuang oleh mendiang Kertanegara sendiri.
-Entah itu kelalaian militer atau perhitungan politik yang dingin, satu hal pasti: Wijaya adalah pemenang tunggal dari kematian Kertanegara. Karena Kertanegara tidak memiliki putra mahkota laki-laki, wafatnya sang raja otomatis menjadikan Raden Wijaya sebagai pewaris tunggal paling sah atas seluruh trah dan warisan Singasari tanpa perlu bersaing dengan siapa pun.
+Kejanggalan terbesarnya justru tercatat dalam kisah sastra tradisional seperti Pararaton dan Kidung Harsawijaya sendiri: di tengah kekacauan serangan yang konon "mendadak" itu, Wijaya ternyata sempat masuk ke lingkungan keputren, menyuruh permaisurinya berkemas, dan mengevakuasi Tribhuwaneswari (putri sulung Kertanegara) untuk kabur ke utara menuju Madura, sementara ketiga istrinya yang lain—yang juga putri Kertanegara, termasuk Gayatri—tertinggal dan ditawan musuh di Kediri.
+Jika dibaca dengan logika militer, adegan ini sangat janggal:
+* Prioritas yang Terbalik: Seorang panglima yang masih sempat mengamankan istri utamanya berkemas tentu memiliki cukup waktu untuk memperingatkan atau mengevakuasi Raja Kertanegara sebagai kepala negara. Faktanya, sang raja dibiarkan tewas di istana, sementara Wijaya memilih jalur evakuasi pribadi yang sudah rapi.
+* Mengamankan "Tiket" Legitimasi: Dari keempat putri Kertanegara yang menjadi istrinya, Wijaya secara selektif hanya menyelamatkan Tribhuwaneswari—putri sulung yang memegang hak waris tertinggi atas takhta Singasari—sebagai aset legitimasi di tangannya, sementara istri-istrinya yang lain dibiarkan tertawan di Kediri untuk kelak ia jadikan umpan janji kepada pasukan Mongol.
+* Jalur Suaka yang Sudah Siap: Rombongan pelarian Wijaya bergerak mulus menyeberang ke Madura (Sumenep) untuk menemui Arya Wiraraja—seorang pejabat yang ironisnya justru dibuang oleh mendiang Kertanegara sendiri.
+Entah itu kelalaian militer atau skenario yang sudah diperhitungkan dengan dingin, satu hal pasti: Wijaya adalah pemenang tunggal dari kematian Kertanegara. Karena Kertanegara tidak memiliki putra mahkota laki-laki, wafatnya sang raja otomatis menjadikan Raden Wijaya—yang menggenggam putri sulungnya—sebagai pewaris tunggal paling sah atas seluruh trah Singasari tanpa perlu bersaing dengan siapa pun.
 2. Sandiwara "Minta Ampun" kepada Sang Pembunuh Mertua
 Di Sumenep, atas saran strategi Arya Wiraraja, Raden Wijaya menanggalkan seluruh harga dirinya sebagai pewaris Singasari. Pada tahun 1292–1293 M, ia datang menghadap Jayakatwang di Kediri—orang yang tangannya masih basah oleh darah mertuanya sendiri.
 Di hadapan Jayakatwang, Wijaya bersimpuh meminta ampun, menyatakan takluk sepenuhnya, dan bersumpah akan mengabdi sebagai abdi yang setia. Jayakatwang yang terbuai rasa iba dan merasa kemenangannya telah mutlak, termakan oleh sandiwara tersebut. Ia mengabulkan permohonan Wijaya untuk membuka Hutan Tarik (kelak bernama Majapahit) sebagai wilayah pemukiman dan tempat berburu.
