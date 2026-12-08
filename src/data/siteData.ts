@@ -261,8 +261,10 @@ import { ARTICLE_MITOS_BAHASA_SURGA } from './articles/articleMitosBahasaSurga.t
 import { ARTICLE_ABU_HANIFAH_SHALAT } from './articles/articleAbuHanifahShalat.ts';
 import { ARTICLE_SILSILAH_DNA_BAALAWI } from './articles/articleSilsilahDnaBaalawi.ts';
 import { ARTICLE_TUHAN_DAN_TUAN } from './articles/articleTuhanDanTuan.ts';
+import { ARTICLE_RADEN_WIJAYA_MAJAPAHIT } from './articles/articleRadenWijayaMajapahit.ts';
 
 export const ARTICLES_DATA: Article[] = [
+  ARTICLE_RADEN_WIJAYA_MAJAPAHIT,
   ARTICLE_TUHAN_DAN_TUAN,
   ARTICLE_SILSILAH_DNA_BAALAWI,
   ARTICLE_ABU_HANIFAH_SHALAT,
