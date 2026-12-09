@@ -4,8 +4,8 @@ import { MEDIA_CHANNELS } from '../data/siteData';
 
 export const MediaSection: React.FC = () => {
   return (
-    <section id="media" className="py-10 sm:py-24 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
+    <section id="media" className="py-8 sm:py-16 lg:py-20 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
@@ -26,7 +26,7 @@ export const MediaSection: React.FC = () => {
           {MEDIA_CHANNELS.map((ch) => (
             <div
               key={ch.name}
-              className="glass-card rounded-3xl p-8 border border-white/10 hover:border-blue-500/40 transition-all duration-300 group flex flex-col justify-between space-y-6 bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black"
+              className="glass-card rounded-3xl p-5 sm:p-8 border border-white/10 hover:border-blue-500/40 transition-all duration-300 group flex flex-col justify-between space-y-6 bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
@@ -71,7 +71,7 @@ export const MediaSection: React.FC = () => {
         </div>
 
         {/* Featured Video Player Embed - Spearfishing & Outdoor */}
-        <div className="glass-card rounded-3xl p-8 sm:p-10 border border-blue-500/30 space-y-6 bg-[#080d19]">
+        <div className="glass-card rounded-3xl p-5 sm:p-8 lg:p-10 border border-blue-500/30 space-y-6 bg-[#080d19]">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
             <div className="space-y-1">
               <div className="text-xs font-mono-code text-blue-400 font-bold uppercase tracking-wider">

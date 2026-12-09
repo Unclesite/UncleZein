@@ -16,10 +16,10 @@ export const DailyNotesSection: React.FC<DailyNotesSectionProps> = ({ onSelectNo
     : DAILY_NOTES_DATA.filter((n) => n.category === selectedCategory);
 
   return (
-    <section className="py-16 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
+    <section className="py-10 sm:py-16 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6">
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
               <span>CATATAN HARIAN</span>
@@ -29,18 +29,18 @@ export const DailyNotesSection: React.FC<DailyNotesSectionProps> = ({ onSelectNo
             <h2 className="text-3xl sm:text-5xl font-black text-white font-display">
               Notes<span className="text-blue-500">.</span>
             </h2>
-            <p className="text-base text-slate-300 max-w-2xl font-light leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-300 max-w-2xl font-light leading-relaxed">
               Catatan pendek yang lebih personal dan santai tentang hal-hal kecil yang terlintas sehari-hari.
             </p>
           </div>
 
           {/* Category Filter Pills (Functional Buttons) */}
-          <div className="flex flex-wrap items-center gap-1.5 p-1 bg-white/[0.03] border border-white/10 rounded-xl">
+          <div className="flex sm:flex-wrap items-center gap-1.5 p-1 bg-white/[0.03] border border-white/10 rounded-xl overflow-x-auto sm:overflow-visible no-scrollbar w-full md:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                   selectedCategory === cat
                     ? 'bg-blue-600 text-white shadow-sm'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'

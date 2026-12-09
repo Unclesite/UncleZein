@@ -60,8 +60,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
   };
 
   return (
-    <section id="about" className="py-10 sm:py-16 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-24">
+    <section id="about" className="py-8 sm:py-16 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
         {/* 1. SECTION HEADER & HUMBLE REFLECTIVE MANIFESTO */}
         <div className="space-y-6 max-w-4xl">
           <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
@@ -157,9 +157,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
         </div>
 
         {/* 3. NARRATIVE REFLECTION & AUTHENTIC PORTRAIT */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Main Story Narrative */}
-          <div className="lg:col-span-7 glass-card p-8 sm:p-10 rounded-2xl border border-white/10 space-y-6">
+          <div className="lg:col-span-7 glass-card p-5 sm:p-8 lg:p-10 rounded-2xl border border-white/10 space-y-6">
             <h3 className="text-2xl font-bold text-white font-display">
               Membaca, Menulis, dan Melihat Tempatnya Langsung
             </h3>
@@ -242,9 +242,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
                 )}
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[11px] font-mono-code text-slate-200">
+                <div className="absolute bottom-3 left-3 right-3 sm:left-4 sm:right-4 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-code text-slate-200">
                   <span className="bg-black/70 px-2.5 py-1 rounded-md border border-white/10 backdrop-blur-sm flex items-center gap-1.5">
-                    <Camera className="w-3.5 h-3.5 text-blue-400" />
+                    <Camera className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                     <span>
                       {activePhoto === 'horse' ? 'UNCLE ZEIN // WAKTU LUANG' : 'UNCLE ZEIN // OUTDOOR'}
                     </span>
@@ -285,7 +285,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
 
           {/* Protocol card */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="glass-card p-8 rounded-2xl border border-white/10 space-y-4 glow-blue">
+            <div className="glass-card p-5 sm:p-8 rounded-2xl border border-white/10 space-y-4 glow-blue">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono-code text-blue-400 uppercase font-bold">Cara Membaca</span>
                 <span className="text-xs text-slate-400 font-mono-code">4 Langkah Sederhana</span>

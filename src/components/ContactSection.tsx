@@ -47,8 +47,8 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-10 sm:py-24 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
+    <section id="contact" className="py-8 sm:py-16 lg:py-20 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
@@ -73,7 +73,7 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left: Warm, Personal & Grounded Side Panel */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="glass-card p-8 sm:p-10 rounded-3xl border border-white/10 space-y-6 glow-blue bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black">
+            <div className="glass-card p-5 sm:p-8 lg:p-10 rounded-3xl border border-white/10 space-y-6 glow-blue bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black">
               <div className="space-y-3">
                 <div className="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
                   <MessageSquare className="w-6 h-6" />
@@ -91,10 +91,10 @@ export const ContactSection: React.FC = () => {
                 <div className="text-[11px] font-mono-code text-slate-400 uppercase tracking-wider">
                   Direct Inquiries / Email
                 </div>
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-3 min-w-0">
                   <a
                     href="mailto:info@unclezein.com"
-                    className="text-base font-bold text-white hover:text-blue-400 transition-colors font-mono-code"
+                    className="text-sm sm:text-base font-bold text-white hover:text-blue-400 transition-colors font-mono-code break-all min-w-0"
                   >
                     info@unclezein.com
                   </a>
@@ -150,7 +150,7 @@ export const ContactSection: React.FC = () => {
           </div>
 
           {/* Right: Elegant Contact Form */}
-          <div className="lg:col-span-7 glass-card p-8 sm:p-12 rounded-3xl border border-white/10">
+          <div className="lg:col-span-7 glass-card p-5 sm:p-8 lg:p-12 rounded-3xl border border-white/10">
             {isSubmitted ? (
               <div className="py-12 text-center space-y-6 animate-fadeIn">
                 <div className="w-16 h-16 rounded-full bg-blue-600/20 text-blue-400 border border-blue-500/40 flex items-center justify-center mx-auto shadow-[0_0_30px_rgba(59,130,246,0.3)]">

@@ -12,8 +12,8 @@ export const BooksSection: React.FC<BooksSectionProps> = ({ onOpenSampleModal, o
   const [selectedChapter, setSelectedChapter] = useState<BookChapter>(BOOKS_DATA.chapters[0]);
 
   return (
-    <section id="books" className="py-10 sm:py-24 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
+    <section id="books" className="py-8 sm:py-16 lg:py-20 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
@@ -30,7 +30,7 @@ export const BooksSection: React.FC<BooksSectionProps> = ({ onOpenSampleModal, o
         </div>
 
         {/* Book 01 Showcase Card */}
-        <div className="glass-card rounded-3xl p-8 sm:p-12 border border-blue-500/40 relative overflow-hidden glow-blue bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black space-y-10">
+        <div className="glass-card rounded-3xl p-5 sm:p-8 lg:p-12 border border-blue-500/40 relative overflow-hidden glow-blue bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black space-y-8 sm:space-y-10">
           {/* Top Status & Classification Bar */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -54,7 +54,7 @@ export const BooksSection: React.FC<BooksSectionProps> = ({ onOpenSampleModal, o
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left: 3D Editorial Book Spine Mockup */}
             <div className="lg:col-span-4 flex flex-col items-center">
-              <div className="relative w-64 sm:w-72 aspect-[3/4.2] rounded-r-2xl rounded-l-sm bg-gradient-to-tr from-slate-950 via-[#0a1122] to-[#121c36] p-7 border-y border-r border-blue-500/40 border-l-4 border-l-blue-600 shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col justify-between transform -rotate-1 hover:rotate-0 transition-transform duration-500 group">
+              <div className="relative w-56 sm:w-72 aspect-[3/4.2] rounded-r-2xl rounded-l-sm bg-gradient-to-tr from-slate-950 via-[#0a1122] to-[#121c36] p-6 sm:p-7 border-y border-r border-blue-500/40 border-l-4 border-l-blue-600 shadow-[0_25px_60px_rgba(0,0,0,0.9)] flex flex-col justify-between transform -rotate-1 hover:rotate-0 transition-transform duration-500 group">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-[10px] font-mono-code text-blue-400 uppercase tracking-widest">
                     <span>{BOOKS_DATA.author}</span>
@@ -254,17 +254,17 @@ export const BooksSection: React.FC<BooksSectionProps> = ({ onOpenSampleModal, o
                     {/* Part Header */}
                     <button
                       onClick={() => setSelectedPartIndex(selectedPartIndex === pIdx ? null : pIdx)}
-                      className="w-full p-5 flex items-center justify-between text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
+                      className="w-full p-4 sm:p-5 flex items-center justify-between gap-3 text-left hover:bg-white/[0.03] transition-colors cursor-pointer"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center font-mono-code text-xs font-bold">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <span className="w-7 h-7 rounded-lg bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center font-mono-code text-xs font-bold shrink-0">
                           0{pIdx + 1}
                         </span>
-                        <span className="text-base sm:text-lg font-bold text-white font-display">
+                        <span className="text-sm sm:text-lg font-bold text-white font-display">
                           {part.partName}
                         </span>
                       </div>
-                      <div className="flex items-center gap-2 text-xs font-mono-code text-slate-400">
+                      <div className="flex items-center gap-2 text-xs font-mono-code text-slate-400 shrink-0 whitespace-nowrap">
                         <span>{part.chapters.length} Bab</span>
                         {isExpanded ? <ChevronDown className="w-4 h-4 text-blue-400" /> : <ChevronRight className="w-4 h-4" />}
                       </div>

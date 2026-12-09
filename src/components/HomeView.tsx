@@ -77,7 +77,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-blue-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none -z-10" />
 
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
             {/* Left: Typography, Identity & Signature Taglines */}
             <div className="lg:col-span-7 space-y-6 sm:space-y-8">
@@ -205,8 +205,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 2. MANIFESTO BANNER: Open Inquiry & Workbench */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="rounded-2xl glass-card border border-blue-500/30 p-8 sm:p-14 glow-blue relative overflow-hidden bg-gradient-to-b from-blue-950/20 via-black to-slate-950">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl glass-card border border-blue-500/30 p-6 sm:p-10 lg:p-14 glow-blue relative overflow-hidden bg-gradient-to-b from-blue-950/20 via-black to-slate-950">
           <div className="max-w-4xl mx-auto space-y-6 text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-xs font-mono-code text-blue-400 font-bold uppercase tracking-widest">
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 animate-pulse" />
@@ -227,7 +227,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 3. LATEST THINKING / TULISAN DAN ESAI SECTION (6 ARTIKEL) */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-wider font-bold">
@@ -258,9 +258,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
             <div
               key={art.id}
               onClick={() => onOpenArticle(art)}
-              className="glass-card rounded-2xl p-6 border border-white/10 hover:border-blue-500/50 hover:bg-white/[0.02] transition-all duration-300 group cursor-pointer flex flex-col justify-between space-y-6"
+              className="glass-card rounded-2xl p-5 sm:p-6 border border-white/10 hover:border-blue-500/50 hover:bg-white/[0.02] transition-all duration-300 group cursor-pointer flex flex-col justify-between space-y-5 min-w-0 overflow-hidden"
             >
-              <div className="space-y-3">
+              <div className="space-y-3 min-w-0">
                 <div className="flex items-center justify-between text-xs font-mono-code text-slate-400">
                   <span className="text-blue-400 font-semibold">{art.essayNumber || `0${idx + 1}`}</span>
                   <div className="flex items-center gap-2">
@@ -312,9 +312,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </p>
 
                 {/* Direct Link Preview Pill */}
-                <div className="pt-1 flex items-center gap-1.5 text-[11px] font-mono-code text-slate-400">
+                <div className="pt-1 flex items-center gap-1.5 text-[11px] font-mono-code text-slate-400 min-w-0 w-full overflow-hidden">
                   <Link2 className="w-3 h-3 text-blue-400/80 shrink-0" />
-                  <span className="truncate select-all text-slate-400 font-mono text-[10px] hover:text-slate-300 transition-colors">
+                  <span className="min-w-0 flex-1 truncate select-all text-slate-400 font-mono text-[10px] hover:text-slate-300 transition-colors">
                     /ideas?article={art.slug}
                   </span>
                 </div>
@@ -353,7 +353,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 4. WHAT I DO SECTION (Pillars on Home) */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/10 pb-4">
           <div className="space-y-1">
             <div className="text-xs font-mono-code text-blue-400 uppercase tracking-wider font-bold">
@@ -410,7 +410,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 5. PERSONAL PASSIONS & FIELD SPOTLIGHT */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl glass-card border border-white/10 overflow-hidden glow-blue bg-gradient-to-br from-[#0b101d] via-[#060911] to-black">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
             {/* Left: Contemplative Guitar Portrait Photo with Aesthetic Framing */}
@@ -446,7 +446,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
 
             {/* Right: Personal Passions Narrative */}
-            <div className="lg:col-span-6 p-8 sm:p-12 space-y-6">
+            <div className="lg:col-span-6 p-6 sm:p-10 lg:p-12 space-y-6">
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
                   <Zap className="w-4 h-4" />
@@ -460,7 +460,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 text-xs text-slate-300">
                   <strong className="text-white block font-mono-code text-blue-400 mb-0.5">KEGIATAN:</strong>
                   Spearfishing, jalan-jalan, berburu, berkuda, memancing.
@@ -484,10 +484,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 6. HOW I READ & CURRENT RESEARCH SECTION (2-Column Grid) */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
           {/* How I Read Section */}
-          <div className="lg:col-span-6 glass-card rounded-2xl p-8 sm:p-10 border border-white/10 space-y-6 flex flex-col justify-between">
+          <div className="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 lg:p-10 border border-white/10 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 font-bold uppercase tracking-wider">
                 <BookOpen className="w-4 h-4" />
@@ -528,7 +528,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {/* Current Research Section */}
-          <div className="lg:col-span-6 glass-card rounded-2xl p-8 sm:p-10 border border-blue-500/30 glow-blue space-y-6 flex flex-col justify-between bg-gradient-to-br from-[#0c1324] via-slate-950 to-black">
+          <div className="lg:col-span-6 glass-card rounded-2xl p-6 sm:p-8 lg:p-10 border border-blue-500/30 glow-blue space-y-6 flex flex-col justify-between bg-gradient-to-br from-[#0c1324] via-slate-950 to-black">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code text-blue-400">
                 <div className="flex items-center gap-2">
@@ -575,7 +575,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 7. CONCEPT MAP / TAGS GRID */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8 space-y-6">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="space-y-1 border-b border-white/10 pb-4">
           <div className="text-xs font-mono-code text-blue-400 uppercase tracking-wider font-bold">
             05 // CONCEPT MAP
@@ -604,10 +604,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 8. QUOTES & DAILY NOTES SECTION */}
-      <section className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           {/* Quote */}
-          <div className="lg:col-span-7 glass-card rounded-2xl p-8 sm:p-12 border border-white/10 space-y-4 glow-blue">
+          <div className="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-10 lg:p-12 border border-white/10 space-y-4 glow-blue">
             <Quote className="w-10 h-10 text-blue-500/30" />
             <p className="text-xl sm:text-2xl font-bold text-white font-display italic leading-relaxed text-balance">
               "Jangan mencari pembenaran atas apa yang sudah kamu percaya. Cari tahu apakah hal itu masih masuk akal ketika diuji."
@@ -618,7 +618,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
 
           {/* Daily Note Preview */}
-          <div className="lg:col-span-5 glass-card rounded-2xl p-8 border border-white/10 space-y-5 flex flex-col justify-between">
+          <div className="lg:col-span-5 glass-card rounded-2xl p-6 sm:p-8 border border-white/10 space-y-5 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="flex items-center justify-between text-xs font-mono-code text-slate-400">
                 <span className="text-blue-400 font-bold">NOTES & CATATAN</span>

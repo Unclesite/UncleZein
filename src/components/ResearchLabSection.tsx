@@ -26,8 +26,8 @@ export const ResearchLabSection: React.FC = () => {
   };
 
   return (
-    <section id="research" className="py-10 sm:py-24 relative">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-16">
+    <section id="research" className="py-8 sm:py-16 lg:py-20 relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="space-y-4 max-w-3xl">
           <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
@@ -44,7 +44,7 @@ export const ResearchLabSection: React.FC = () => {
         </div>
 
         {/* Active Project Highlight Banner: Yesus / Isa Al Masih Punya Ayah Kandung? */}
-        <div className="glass-card rounded-3xl p-8 sm:p-12 border border-blue-500/40 relative overflow-hidden glow-blue space-y-8 bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black">
+        <div className="glass-card rounded-3xl p-5 sm:p-8 lg:p-12 border border-blue-500/40 relative overflow-hidden glow-blue space-y-6 sm:space-y-8 bg-gradient-to-br from-[#0c1428] via-[#070b14] to-black">
           {/* Status and Tag Pill */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono-code">
@@ -142,15 +142,15 @@ export const ResearchLabSection: React.FC = () => {
                   <button
                     key={layer.layer}
                     onClick={() => setSelectedLayerIndex(index)}
-                    className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${
+                    className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                       isSelected
                         ? 'border-blue-500 bg-blue-600/10 shadow-[0_0_20px_rgba(59,130,246,0.2)]'
                         : 'border-white/5 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
                     }`}
                   >
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2">
-                        <span className={`text-[10px] font-mono-code font-bold px-2 py-0.5 rounded border ${colorClasses}`}>
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className={`text-[10px] font-mono-code font-bold px-2 py-0.5 rounded border shrink-0 ${colorClasses}`}>
                           LAYER 0{layer.layer}
                         </span>
                         <span className="text-xs font-bold text-white font-display">
@@ -158,11 +158,11 @@ export const ResearchLabSection: React.FC = () => {
                         </span>
                       </div>
                       <div className="text-[11px] text-slate-400">
-                        Confidence: <span className="text-slate-200 font-mono-code font-semibold">{layer.confidence}%</span>
+                        Confidence: <span className="text-slate-200 font-mono-code font-semibold tabular-nums">{layer.confidence}%</span>
                       </div>
                     </div>
 
-                    <div className="w-16 h-2 rounded-full bg-black/40 border border-white/10 overflow-hidden">
+                    <div className="w-16 h-2 rounded-full bg-black/40 border border-white/10 overflow-hidden shrink-0">
                       <div
                         className={`h-full rounded-full ${layer.confidence > 70 ? 'bg-blue-400' : layer.confidence > 40 ? 'bg-amber-400' : 'bg-rose-400'}`}
                         style={{ width: `${layer.confidence}%` }}
@@ -174,8 +174,8 @@ export const ResearchLabSection: React.FC = () => {
             </div>
 
             {/* Right: Selected Layer Deep Dive Card */}
-            <div className="lg:col-span-7 glass-card p-8 rounded-2xl border border-white/10 space-y-6 glow-blue">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div className="lg:col-span-7 glass-card p-5 sm:p-8 rounded-2xl border border-white/10 space-y-6 glow-blue">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
                 <div>
                   <span className={`text-xs font-mono-code font-bold px-2.5 py-1 rounded-md border ${getLayerColor(selectedLayer.layer)}`}>
                     LAYER {selectedLayer.layer} // {selectedLayer.level}

@@ -255,9 +255,9 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 animate-fadeIn">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/85 backdrop-blur-md flex items-center justify-center p-0 sm:p-4 lg:p-6 animate-fadeIn">
       {/* Container */}
-      <div className={`relative w-full max-w-4xl rounded-2xl border overflow-hidden shadow-2xl max-h-[94vh] flex flex-col transition-colors duration-300 ${themeStyles.wrapper} border-white/10`}>
+      <div className={`relative w-full max-w-4xl rounded-none sm:rounded-2xl border-0 sm:border overflow-hidden shadow-2xl h-full sm:h-auto sm:max-h-[94vh] flex flex-col transition-colors duration-300 ${themeStyles.wrapper} border-white/10`}>
         {/* Reading Progress Indicator Bar */}
         <div className="absolute top-0 left-0 right-0 h-1 bg-white/5 z-50">
           <div
@@ -453,7 +453,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
         {/* Modal Scrollable Body */}
         <div
           ref={scrollContainerRef}
-          className="p-6 sm:p-10 md:p-14 overflow-y-auto space-y-10 focus:outline-none"
+          className="p-5 sm:p-10 md:p-14 overflow-y-auto space-y-8 sm:space-y-10 focus:outline-none"
         >
           {/* Article Header & Editorial Title */}
           <div className="space-y-5 max-w-3xl mx-auto">
@@ -509,15 +509,15 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               </div>
             )}
 
-            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white font-display leading-[1.12] tracking-tight text-balance">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white font-display leading-[1.15] tracking-tight text-balance break-words">
               {article.title}
             </h1>
 
             {/* Direct Share Link Bar */}
-            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-mono-code">
-              <div className="flex items-center gap-2 truncate text-slate-400">
-                <span className="text-blue-400 font-semibold shrink-0">LINK ARTIKEL:</span>
-                <span className="truncate select-all text-slate-300">
+            <div className="flex items-center justify-between gap-2.5 p-2.5 sm:p-3 rounded-xl bg-white/[0.03] border border-white/10 text-xs font-mono-code min-w-0">
+              <div className="flex items-center gap-2 min-w-0 flex-1 text-slate-400">
+                <span className="text-blue-400 font-semibold shrink-0 hidden sm:inline">LINK ARTIKEL:</span>
+                <span className="truncate select-all text-slate-300 min-w-0 flex-1">
                   {typeof window !== 'undefined' ? `${window.location.origin}/ideas?article=${encodeURIComponent(article.slug)}` : `/ideas?article=${article.slug}`}
                 </span>
               </div>
@@ -750,8 +750,8 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                 <span>Status Penelitian & Validasi Bukti</span>
               </div>
 
-              <div className="overflow-hidden rounded-2xl border border-white/10 bg-black/40 shadow-xl">
-                <table className="w-full text-left text-xs sm:text-sm border-collapse font-sans">
+              <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/40 shadow-xl">
+                <table className="w-full min-w-[520px] text-left text-xs sm:text-sm border-collapse font-sans">
                   <thead>
                     <tr className="border-b border-white/15 bg-white/[0.05] text-slate-300 font-mono-code">
                       <th className="p-4 w-44 font-bold">Status Metodologis</th>

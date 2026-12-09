@@ -262,8 +262,10 @@ import { ARTICLE_ABU_HANIFAH_SHALAT } from './articles/articleAbuHanifahShalat.t
 import { ARTICLE_SILSILAH_DNA_BAALAWI } from './articles/articleSilsilahDnaBaalawi.ts';
 import { ARTICLE_TUHAN_DAN_TUAN } from './articles/articleTuhanDanTuan.ts';
 import { ARTICLE_RADEN_WIJAYA_MAJAPAHIT } from './articles/articleRadenWijayaMajapahit.ts';
+import { ARTICLE_DZULKARNAIN_TEMBOK_BESI } from './articles/articleDzulkarnainTembokBesi.ts';
 
 export const ARTICLES_DATA: Article[] = [
+  ARTICLE_DZULKARNAIN_TEMBOK_BESI,
   ARTICLE_RADEN_WIJAYA_MAJAPAHIT,
   ARTICLE_TUHAN_DAN_TUAN,
   ARTICLE_SILSILAH_DNA_BAALAWI,

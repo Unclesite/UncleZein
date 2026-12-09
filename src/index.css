@@ -8,11 +8,13 @@
     --font-mono: 'JetBrains Mono', monospace;
   }
 
+  html,
   body {
     font-family: var(--font-sans);
     background-color: #07090e;
     color: #e2e8f0;
     overflow-x: hidden;
+    max-width: 100%;
   }
 
   h1, h2, h3, .font-display {
@@ -88,6 +90,15 @@
     padding-right: env(safe-area-inset-right);
     padding-bottom: env(safe-area-inset-bottom);
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 
