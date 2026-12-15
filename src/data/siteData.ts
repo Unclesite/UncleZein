@@ -264,8 +264,10 @@ import { ARTICLE_TUHAN_DAN_TUAN } from './articles/articleTuhanDanTuan.ts';
 import { ARTICLE_RADEN_WIJAYA_MAJAPAHIT } from './articles/articleRadenWijayaMajapahit.ts';
 import { ARTICLE_DZULKARNAIN_TEMBOK_BESI } from './articles/articleDzulkarnainTembokBesi.ts';
 import { ARTICLE_ILUSI_RAS_KEBODOHAN_KUADRAT } from './articles/articleIlusiRasKebodohanKuadrat.ts';
+import { ARTICLE_IBN_HISHAM_SIRAH } from './articles/articleIbnHishamSirah.ts';
 
 export const ARTICLES_DATA: Article[] = [
+  ARTICLE_IBN_HISHAM_SIRAH,
   ARTICLE_ILUSI_RAS_KEBODOHAN_KUADRAT,
   ARTICLE_DZULKARNAIN_TEMBOK_BESI,
   ARTICLE_RADEN_WIJAYA_MAJAPAHIT,
