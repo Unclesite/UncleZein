@@ -1,43 +1,31 @@
 import React, { useState, useEffect } from 'react';
-import { Compass, MapPin, Target, Zap, Anchor, ArrowRight, Sparkles, Camera, PenTool, Search, Briefcase, ExternalLink, Code2, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
+import { Compass, MapPin, Target, Zap, Anchor, ArrowRight, Sparkles, Camera, PenTool, Search, Briefcase, ExternalLink, Code2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PASSIONS_DATA, Passion, ABOUT_MANIFESTO, ABOUT_LINKS, WHAT_I_DO_DATA, WhatIDoItem } from '../data/siteData';
 
 interface FieldGalleryPhoto {
   id: string;
   src: string;
   alt: string;
-  code: string;
-  title: string;
-  subtitle: string;
   objectPosition?: string;
 }
 
 const SELAT_MADURA_PHOTOS: FieldGalleryPhoto[] = [
   {
-    id: 'jalesveva',
+    id: 'photo-1',
     src: '/20261213_100908.jpg',
-    alt: 'Finisher Fin Swimming Piala Kasal Selat Madura 2026 di depan Monumen Jalesveva Jayamahe',
-    code: '01 // SURABAYA',
-    title: 'Monumen Jalesveva Jayamahe',
-    subtitle: 'Fin Swimming Piala Kasal — Selat Madura 2026',
+    alt: 'Monumen Jalesveva Jayamahe — Piala KASAL 2026 Renang Selat Madura',
     objectPosition: 'center 35%',
   },
   {
-    id: 'medal-front',
+    id: 'photo-2',
     src: '/IMG20261213110945.jpg',
-    alt: 'Medali Koarmada Fin Swimming Piala Kasal Selat Madura 2026 sisi depan',
-    code: '02 // KOARMADA II',
-    title: 'Medali Fin Swimming Piala Kasal',
-    subtitle: 'Selat Madura 2026 (Tampak Depan)',
+    alt: 'Piala KASAL 2026 Renang Selat Madura',
     objectPosition: 'center center',
   },
   {
-    id: 'medal-back',
+    id: 'photo-3',
     src: '/IMG20261213110936.jpg',
-    alt: 'Medali Finisher Fin Swimming Piala Kasal Selat Madura 2026 sisi belakang',
-    code: '03 // FINISHER',
-    title: 'Finisher Selat Madura 2026',
-    subtitle: 'Lintasan Laut & KRI Dewaruci',
+    alt: 'Piala KASAL 2026 Renang Selat Madura',
     objectPosition: 'center center',
   },
 ];
@@ -402,13 +390,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PASSIONS_DATA.map((passion, index) => {
               const isHorseback = passion.id === 'horseback';
+              const isFishing = passion.id === 'fishing';
 
               return (
                 <div
                   key={passion.id}
                   onClick={() => onSelectPassion(passion)}
                   className={`glass-card rounded-2xl border border-white/10 relative overflow-hidden group cursor-pointer transition-all duration-300 hover:border-blue-500/60 hover:scale-[1.01] flex flex-col justify-between ${
-                    isHorseback ? 'md:col-span-2 lg:col-span-2 bg-gradient-to-br from-[#0e1628] via-[#080d18] to-black border-blue-500/30 glow-blue' : 'p-6 sm:p-7'
+                    isHorseback
+                      ? 'md:col-span-2 lg:col-span-3 bg-gradient-to-br from-[#0e1628] via-[#080d18] to-black border-blue-500/30 glow-blue'
+                      : isFishing
+                        ? 'md:col-span-2 lg:col-span-1 p-6 sm:p-7'
+                        : 'p-6 sm:p-7'
                   }`}
                 >
                   {isHorseback ? (
@@ -448,7 +441,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
                               {getPassionIcon(passion.iconName)}
                             </div>
                             <span className="text-xs font-mono-code text-blue-400 font-bold">
-                              DISIPLIN 04
+                              DISIPLIN 0{index + 1}
                             </span>
                           </div>
 
@@ -526,21 +519,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
             })}
           </div>
 
-          {/* Field Documentation Gallery: Fin Swimming Piala Kasal Selat Madura 2026 */}
+          {/* Simple Documentation Gallery */}
           <div className="pt-8 border-t border-white/10 space-y-5">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
-                  <Camera className="w-3.5 h-3.5" />
-                  <span>DOKUMENTASI LAPANGAN // SELAT MADURA 2026</span>
-                </div>
-                <h4 className="text-xl sm:text-2xl font-bold text-white font-display">
-                  Fin Swimming Piala Kasal — Koarmada II Surabaya
-                </h4>
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
+                <Camera className="w-3.5 h-3.5" />
+                <span>DOKUMENTASI</span>
               </div>
-              <span className="text-xs font-mono-code text-slate-400">
-                Ketuk foto untuk memperbesar
-              </span>
+              <h4 className="text-xl sm:text-2xl font-bold text-white font-display">
+                Piala KASAL 2026 — Renang Selat Madura
+              </h4>
+              <p className="text-xs sm:text-sm text-slate-400 font-mono-code">
+                Monumen Jalesveva Jayamahe
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
@@ -549,7 +540,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
                   key={photo.id}
                   type="button"
                   onClick={() => setLightboxIndex(idx)}
-                  className="glass-card rounded-2xl border border-white/10 hover:border-blue-500/60 overflow-hidden group cursor-pointer text-left transition-all duration-300 hover:-translate-y-0.5 flex flex-col bg-slate-950/80 shadow-xl"
+                  className="glass-card rounded-2xl border border-white/10 hover:border-blue-500/50 overflow-hidden group cursor-pointer transition-all duration-300 bg-slate-950/80 shadow-xl"
                 >
                   <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-950">
                     {!galleryErrors[photo.id] ? (
@@ -557,37 +548,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
                         src={photo.src}
                         alt={photo.alt}
                         loading="lazy"
-                        className="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                         style={{ objectPosition: photo.objectPosition || 'center center' }}
                         onError={() => setGalleryErrors((prev) => ({ ...prev, [photo.id]: true }))}
                         referrerPolicy="no-referrer"
                       />
                     ) : (
-                      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-blue-950 via-slate-900 to-black text-center">
-                        <Camera className="w-8 h-8 text-blue-400 mb-2" />
-                        <span className="text-xs font-mono-code text-slate-300">{photo.title}</span>
+                      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-slate-900 text-center">
+                        <Camera className="w-8 h-8 text-blue-400" />
                       </div>
                     )}
-
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
-
-                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                      <span className="bg-black/75 px-2.5 py-1 rounded-md border border-white/10 text-[10px] font-mono-code text-blue-300 backdrop-blur-sm">
-                        {photo.code}
-                      </span>
-                      <span className="w-7 h-7 rounded-lg bg-black/70 border border-white/15 text-slate-200 flex items-center justify-center opacity-80 group-hover:opacity-100 group-hover:bg-blue-600 group-hover:border-blue-400 transition-all backdrop-blur-sm">
-                        <Maximize2 className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-
-                    <div className="absolute bottom-3 left-3 right-3 pointer-events-none space-y-0.5">
-                      <div className="text-sm font-bold text-white font-display leading-snug">
-                        {photo.title}
-                      </div>
-                      <div className="text-[11px] font-mono-code text-slate-300 leading-snug">
-                        {photo.subtitle}
-                      </div>
-                    </div>
                   </div>
                 </button>
               ))}
@@ -607,15 +577,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top Bar */}
-            <div className="w-full flex items-center justify-between gap-3 px-1">
-              <div className="min-w-0">
-                <div className="text-[11px] font-mono-code text-blue-400 font-bold">
-                  {SELAT_MADURA_PHOTOS[lightboxIndex].code}
-                </div>
-                <div className="text-sm sm:text-base font-bold text-white truncate font-display">
-                  {SELAT_MADURA_PHOTOS[lightboxIndex].title}
-                </div>
-              </div>
+            <div className="w-full max-w-[540px] flex items-center justify-between gap-3 px-1">
+              <span className="text-xs font-mono-code text-slate-300">
+                {lightboxIndex + 1} / {SELAT_MADURA_PHOTOS.length}
+              </span>
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
@@ -627,7 +592,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
             </div>
 
             {/* Portrait Frame */}
-            <div className="relative w-full max-h-[75vh] aspect-[3/4] max-w-[540px] rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl">
+            <div className="relative w-full max-h-[78vh] aspect-[3/4] max-w-[540px] rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl">
               <img
                 src={SELAT_MADURA_PHOTOS[lightboxIndex].src}
                 alt={SELAT_MADURA_PHOTOS[lightboxIndex].alt}
@@ -652,14 +617,6 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
               >
                 <ChevronRight className="w-5 h-5" />
               </button>
-            </div>
-
-            {/* Bottom Thumbnails / Caption */}
-            <div className="flex items-center justify-between w-full max-w-[540px] px-1 text-xs text-slate-300 font-mono-code">
-              <span>{SELAT_MADURA_PHOTOS[lightboxIndex].subtitle}</span>
-              <span className="text-blue-400 font-bold">
-                {lightboxIndex + 1} / {SELAT_MADURA_PHOTOS.length}
-              </span>
             </div>
           </div>
         </div>

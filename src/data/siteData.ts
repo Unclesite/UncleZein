@@ -204,17 +204,17 @@ export const PASSIONS_DATA: Passion[] = [
     imageSrc: "1001627970-82AvF.jpg"
   },
   {
-    id: "hunting",
-    title: "Berburu",
-    subtitle: "Fokus, kesabaran, dan suasana alam bebas",
-    iconName: "Target",
-    description: "Latihan melatih fokus, kesabaran, dan membaca tanda-tanda alam di hutan. Menikmati waktu tenang di tengah alam terbuka tanpa terburu-buru.",
-    quote: "Berburu itu soal kesabaran, melatih fokus, dan menghormati alam.",
-    elements: ["Membaca arah angin", "Melatih fokus bidikan", "Jejak alam liar", "Etika di alam"],
-    fieldJournal: "Pagi-pagi di antara kabut hutan pinus. Suasananya tenang sekali, hanya terdengar suara embun menetes dan burung liar. Waktu yang pas untuk melatih kesabaran dan menikmati kesunyian.",
-    gearList: ["Senapan berburu", "Rangefinder", "Pakaian kamuflase ringan", "Indikator angin"],
-    ambientType: "wind",
-    gradient: "from-emerald-950/60 via-slate-900 to-black"
+    id: "fishing",
+    title: "Memancing",
+    subtitle: "Duduk santai di tepi air sambil berpikir",
+    iconName: "Anchor",
+    description: "Duduk santai di tepi karang atau pantai sambil menunggu umpan. Suasana tenang dekat air sering jadi momen paling enak untuk membaca atau memikirkan hal baru.",
+    quote: "Duduk santai menunggu di tepi air adalah cara menyenangkan untuk mengistirahatkan pikiran.",
+    elements: ["Membaca pasang surut", "Teknik umpan pantai", "Suasana santai", "Momen membaca"],
+    fieldJournal: "Duduk santai di bebatuan pantai sore hari. Suara deburan ombak bikin pikiran tenang, sambil mencatat beberapa ide tulisan di buku saku.",
+    gearList: ["Joran pancing pantai", "Reel air asin", "Senar pancing kuat", "Kacamata polaroid"],
+    ambientType: "ocean",
+    gradient: "from-indigo-950/70 via-slate-900 to-black"
   },
   {
     id: "horseback",
@@ -229,19 +229,6 @@ export const PASSIONS_DATA: Passion[] = [
     ambientType: "fire",
     gradient: "from-amber-950/50 via-slate-900 to-black",
     imageSrc: "1001610070-ttH5C.jpg"
-  },
-  {
-    id: "fishing",
-    title: "Memancing",
-    subtitle: "Duduk santai di tepi air sambil berpikir",
-    iconName: "Anchor",
-    description: "Duduk santai di tepi karang atau pantai sambil menunggu umpan. Suasana tenang dekat air sering jadi momen paling enak untuk membaca atau memikirkan hal baru.",
-    quote: "Duduk santai menunggu di tepi air adalah cara menyenangkan untuk mengistirahatkan pikiran.",
-    elements: ["Membaca pasang surut", "Teknik umpan pantai", "Suasana santai", "Momen membaca"],
-    fieldJournal: "Duduk santai di bebatuan pantai sore hari. Suara deburan ombak bikin pikiran tenang, sambil mencatat beberapa ide tulisan di buku saku.",
-    gearList: ["Joran pancing pantai", "Reel air asin", "Senar pancing kuat", "Kacamata polaroid"],
-    ambientType: "ocean",
-    gradient: "from-indigo-950/70 via-slate-900 to-black"
   }
 ];
 
