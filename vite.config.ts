@@ -17,6 +17,9 @@ export default defineConfig(() => {
           'icon-maskable.svg',
           '1001610070-ttH5C.jpg',
           '1001627970-82AvF.jpg',
+          '20261213_100908.jpg',
+          'IMG20261213110936.jpg',
+          'IMG20261213110945.jpg',
         ],
         manifest: {
           id: '/',

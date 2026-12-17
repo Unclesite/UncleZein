@@ -1,6 +1,46 @@
-import React, { useState } from 'react';
-import { Compass, MapPin, Target, Zap, Anchor, ArrowRight, ShieldCheck, BookOpen, Volume2, Sparkles, Camera, PenTool, Search, Briefcase, ExternalLink, Code2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Compass, MapPin, Target, Zap, Anchor, ArrowRight, Sparkles, Camera, PenTool, Search, Briefcase, ExternalLink, Code2, X, ChevronLeft, ChevronRight, Maximize2 } from 'lucide-react';
 import { PASSIONS_DATA, Passion, ABOUT_MANIFESTO, ABOUT_LINKS, WHAT_I_DO_DATA, WhatIDoItem } from '../data/siteData';
+
+interface FieldGalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  code: string;
+  title: string;
+  subtitle: string;
+  objectPosition?: string;
+}
+
+const SELAT_MADURA_PHOTOS: FieldGalleryPhoto[] = [
+  {
+    id: 'jalesveva',
+    src: '/20261213_100908.jpg',
+    alt: 'Finisher Fin Swimming Piala Kasal Selat Madura 2026 di depan Monumen Jalesveva Jayamahe',
+    code: '01 // SURABAYA',
+    title: 'Monumen Jalesveva Jayamahe',
+    subtitle: 'Fin Swimming Piala Kasal — Selat Madura 2026',
+    objectPosition: 'center 35%',
+  },
+  {
+    id: 'medal-front',
+    src: '/IMG20261213110945.jpg',
+    alt: 'Medali Koarmada Fin Swimming Piala Kasal Selat Madura 2026 sisi depan',
+    code: '02 // KOARMADA II',
+    title: 'Medali Fin Swimming Piala Kasal',
+    subtitle: 'Selat Madura 2026 (Tampak Depan)',
+    objectPosition: 'center center',
+  },
+  {
+    id: 'medal-back',
+    src: '/IMG20261213110936.jpg',
+    alt: 'Medali Finisher Fin Swimming Piala Kasal Selat Madura 2026 sisi belakang',
+    code: '03 // FINISHER',
+    title: 'Finisher Selat Madura 2026',
+    subtitle: 'Lintasan Laut & KRI Dewaruci',
+    objectPosition: 'center center',
+  },
+];
 
 interface AboutSectionProps {
   onSelectPassion: (passion: Passion) => void;
@@ -11,6 +51,19 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
   const [guitarError, setGuitarError] = useState(false);
   const [horseError, setHorseError] = useState(false);
   const [activePhoto, setActivePhoto] = useState<'horse' | 'guitar'>('horse');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [galleryErrors, setGalleryErrors] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIndex(null);
+      if (e.key === 'ArrowRight') setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % SELAT_MADURA_PHOTOS.length));
+      if (e.key === 'ArrowLeft') setLightboxIndex((prev) => (prev === null ? null : (prev - 1 + SELAT_MADURA_PHOTOS.length) % SELAT_MADURA_PHOTOS.length));
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightboxIndex]);
 
   const getPassionIcon = (iconName: string) => {
     switch (iconName) {
@@ -472,8 +525,145 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onSelectPassion, onN
               );
             })}
           </div>
+
+          {/* Field Documentation Gallery: Fin Swimming Piala Kasal Selat Madura 2026 */}
+          <div className="pt-8 border-t border-white/10 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-xs font-mono-code text-blue-400 uppercase tracking-widest font-bold">
+                  <Camera className="w-3.5 h-3.5" />
+                  <span>DOKUMENTASI LAPANGAN // SELAT MADURA 2026</span>
+                </div>
+                <h4 className="text-xl sm:text-2xl font-bold text-white font-display">
+                  Fin Swimming Piala Kasal — Koarmada II Surabaya
+                </h4>
+              </div>
+              <span className="text-xs font-mono-code text-slate-400">
+                Ketuk foto untuk memperbesar
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+              {SELAT_MADURA_PHOTOS.map((photo, idx) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="glass-card rounded-2xl border border-white/10 hover:border-blue-500/60 overflow-hidden group cursor-pointer text-left transition-all duration-300 hover:-translate-y-0.5 flex flex-col bg-slate-950/80 shadow-xl"
+                >
+                  <div className="relative aspect-[3/4] w-full overflow-hidden bg-slate-950">
+                    {!galleryErrors[photo.id] ? (
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-700"
+                        style={{ objectPosition: photo.objectPosition || 'center center' }}
+                        onError={() => setGalleryErrors((prev) => ({ ...prev, [photo.id]: true }))}
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="absolute inset-0 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-blue-950 via-slate-900 to-black text-center">
+                        <Camera className="w-8 h-8 text-blue-400 mb-2" />
+                        <span className="text-xs font-mono-code text-slate-300">{photo.title}</span>
+                      </div>
+                    )}
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+
+                    <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                      <span className="bg-black/75 px-2.5 py-1 rounded-md border border-white/10 text-[10px] font-mono-code text-blue-300 backdrop-blur-sm">
+                        {photo.code}
+                      </span>
+                      <span className="w-7 h-7 rounded-lg bg-black/70 border border-white/15 text-slate-200 flex items-center justify-center opacity-80 group-hover:opacity-100 group-hover:bg-blue-600 group-hover:border-blue-400 transition-all backdrop-blur-sm">
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+
+                    <div className="absolute bottom-3 left-3 right-3 pointer-events-none space-y-0.5">
+                      <div className="text-sm font-bold text-white font-display leading-snug">
+                        {photo.title}
+                      </div>
+                      <div className="text-[11px] font-mono-code text-slate-300 leading-snug">
+                        {photo.subtitle}
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
+
+      {/* Photo Lightbox Modal */}
+      {lightboxIndex !== null && (
+        <div
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 animate-fadeIn"
+          onClick={() => setLightboxIndex(null)}
+        >
+          <div
+            className="relative w-full max-w-2xl flex flex-col items-center gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top Bar */}
+            <div className="w-full flex items-center justify-between gap-3 px-1">
+              <div className="min-w-0">
+                <div className="text-[11px] font-mono-code text-blue-400 font-bold">
+                  {SELAT_MADURA_PHOTOS[lightboxIndex].code}
+                </div>
+                <div className="text-sm sm:text-base font-bold text-white truncate font-display">
+                  {SELAT_MADURA_PHOTOS[lightboxIndex].title}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-colors cursor-pointer shrink-0"
+                aria-label="Tutup foto"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Portrait Frame */}
+            <div className="relative w-full max-h-[75vh] aspect-[3/4] max-w-[540px] rounded-2xl overflow-hidden border border-white/15 bg-slate-950 shadow-2xl">
+              <img
+                src={SELAT_MADURA_PHOTOS[lightboxIndex].src}
+                alt={SELAT_MADURA_PHOTOS[lightboxIndex].alt}
+                className="w-full h-full object-contain bg-black"
+                referrerPolicy="no-referrer"
+              />
+
+              <button
+                type="button"
+                onClick={() => setLightboxIndex((lightboxIndex - 1 + SELAT_MADURA_PHOTOS.length) % SELAT_MADURA_PHOTOS.length)}
+                className="absolute left-2.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/70 hover:bg-blue-600 text-white border border-white/15 transition-colors cursor-pointer"
+                aria-label="Foto sebelumnya"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setLightboxIndex((lightboxIndex + 1) % SELAT_MADURA_PHOTOS.length)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/70 hover:bg-blue-600 text-white border border-white/15 transition-colors cursor-pointer"
+                aria-label="Foto berikutnya"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Bottom Thumbnails / Caption */}
+            <div className="flex items-center justify-between w-full max-w-[540px] px-1 text-xs text-slate-300 font-mono-code">
+              <span>{SELAT_MADURA_PHOTOS[lightboxIndex].subtitle}</span>
+              <span className="text-blue-400 font-bold">
+                {lightboxIndex + 1} / {SELAT_MADURA_PHOTOS.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };
