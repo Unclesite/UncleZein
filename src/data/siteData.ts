@@ -267,8 +267,10 @@ import { ARTICLE_ILUSI_RAS_KEBODOHAN_KUADRAT } from './articles/articleIlusiRasK
 import { ARTICLE_IBN_HISHAM_SIRAH } from './articles/articleIbnHishamSirah.ts';
 import { ARTICLE_YUNUS_METAFORA_KEMATIAN } from './articles/articleYunusMetaforaKematian.ts';
 import { ARTICLE_MAS_EMAS_YANG_MULIA } from './articles/articleMasEmasYangMulia.ts';
+import { ARTICLE_ARUS_BALIK_TUBAN } from './articles/articleArusBalikTuban.ts';
 
 export const ARTICLES_DATA: Article[] = [
+  ARTICLE_ARUS_BALIK_TUBAN,
   ARTICLE_MAS_EMAS_YANG_MULIA,
   ARTICLE_YUNUS_METAFORA_KEMATIAN,
   ARTICLE_IBN_HISHAM_SIRAH,
